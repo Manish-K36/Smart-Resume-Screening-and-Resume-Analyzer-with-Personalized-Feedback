@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Job Seeker Dashboard - Smart Resume Screening{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Job Seeker Dashboard</h1>
+    
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Resumes Uploaded</h5>
+                    <h2 class="mb-0">0</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Skills Identified</h5>
+                    <h2 class="mb-0">0</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Job Matches</h5>
+                    <h2 class="mb-0">0</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Applications</h5>
+                    <h2 class="mb-0">0</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h3 class="mb-3">Quick Actions</h3>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-upload fa-3x text-primary mb-3"></i>
+                    <h5>Upload Resume</h5>
+                    <p class="text-muted">Upload and analyze your resume</p>
+                    <a href="{{ url_for('jobseeker.upload_resume') }}" class="btn btn-primary">Upload</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-search fa-3x text-success mb-3"></i>
+                    <h5>Find Jobs</h5>
+                    <p class="text-muted">Search for matching jobs</p>
+                    <a href="{{ url_for('jobseeker.job_matches') }}" class="btn btn-success">Search</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-chart-line fa-3x text-info mb-3"></i>
+                    <h5>View Analysis</h5>
+                    <p class="text-muted">See your resume analysis</p>
+                    <a href="{{ url_for('jobseeker.resume_analysis') }}" class="btn btn-info">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="row">
+        <div class="col-12">
+            <h3 class="mb-3">Recent Activity</h3>
+            <div class="card">
+                <div class="card-body">
+                    <p class="text-muted text-center">No recent activity. Upload your resume to get started!</p>
+                    <div class="text-center">
+                        <a href="{{ url_for('jobseeker.upload_resume') }}" class="btn btn-primary">Upload Resume</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

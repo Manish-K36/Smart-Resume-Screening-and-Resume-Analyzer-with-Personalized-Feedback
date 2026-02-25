@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}About - Smart Resume Screening System{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-4">About Our Project</h1>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Smart Resume Screening and Resume Analyzer</h3>
+                    <p class="card-text">
+                        This is a final year engineering project designed to revolutionize the recruitment process 
+                        using Artificial Intelligence and Natural Language Processing technologies.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4>Problem Statement</h4>
+                    <p>
+                        Traditional resume screening is a time-consuming process where recruiters manually 
+                        review hundreds of resumes for each job opening. This leads to:
+                    </p>
+                    <ul>
+                        <li>Time wastage on manual screening</li>
+                        <li>Human bias in candidate selection</li>
+                        <li>Inconsistent evaluation criteria</li>
+                        <li>Difficulty in identifying best matches</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4>Our Solution</h4>
+                    <p>
+                        We provide an AI-powered solution that:
+                    </p>
+                    <ul>
+                        <li>Automatically extracts skills from resumes</li>
+                        <li>Ranks candidates based on job requirements</li>
+                        <li>Provides skill gap analysis</li>
+                        <li>Generates personalized feedback</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4>Key Features</h4>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h5>For Recruiters</h5>
+                            <ul>
+                                <li>Job posting management</li>
+                                <li>Bulk resume upload</li>
+                                <li>AI-powered candidate ranking</li>
+                                <li>Skill gap analysis</li>
+                                <li>Automated feedback generation</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>For Job Seekers</h5>
+                            <ul>
+                                <li>Resume analysis</li>
+                                <li>Skill extraction</li>
+                                <li>Job matching</li>
+                                <li>Skill gap identification</li>
+                                <li>Personalized recommendations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="{{ url_for('main.home') }}" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

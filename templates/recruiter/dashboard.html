@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Recruiter Dashboard - Smart Resume Screening{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Recruiter Dashboard</h1>
+    
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Active Jobs</h5>
+                    <h2 class="mb-0">0</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Total Resumes</h5>
+                    <h2 class="mb-0">0</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Candidates Ranked</h5>
+                    <h2 class="mb-0">0</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Interviews Scheduled</h5>
+                    <h2 class="mb-0">0</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h3 class="mb-3">Quick Actions</h3>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-plus-circle fa-3x text-primary mb-3"></i>
+                    <h5>Post New Job</h5>
+                    <p class="text-muted">Create a new job posting</p>
+                    <a href="{{ url_for('recruiter.post_job') }}" class="btn btn-primary">Post Job</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-upload fa-3x text-success mb-3"></i>
+                    <h5>Upload Resumes</h5>
+                    <p class="text-muted">Upload resumes for screening</p>
+                    <a href="{{ url_for('recruiter.upload_resumes') }}" class="btn btn-success">Upload</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-users fa-3x text-info mb-3"></i>
+                    <h5>View Candidates</h5>
+                    <p class="text-muted">View ranked candidates</p>
+                    <a href="{{ url_for('recruiter.view_candidates') }}" class="btn btn-info">View All</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Jobs -->
+    <div class="row">
+        <div class="col-12">
+            <h3 class="mb-3">Recent Job Postings</h3>
+            <div class="card">
+                <div class="card-body">
+                    <p class="text-muted text-center">No job postings yet. Create your first job posting!</p>
+                    <div class="text-center">
+                        <a href="{{ url_for('recruiter.post_job') }}" class="btn btn-primary">Create Job</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

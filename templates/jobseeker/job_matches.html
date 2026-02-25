@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Job Matches - Smart Resume Screening{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Matching Jobs</h1>
+    
+    <!-- Filters -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <label for="jobType" class="form-label">Job Type</label>
+                    <select class="form-select" id="jobType">
+                        <option value="">All Types</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" class="form-control" id="location" placeholder="Any location">
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button class="btn btn-primary w-100">Search Jobs</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Job Listings -->
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Recommended for You</h5>
+        </div>
+        <div class="card-body">
+            <p class="text-muted text-center">No job matches found. Upload your resume to see matching jobs!</p>
+            <div class="text-center">
+                <a href="{{ url_for('jobseeker.upload_resume') }}" class="btn btn-primary">Upload Resume</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center">
+        <a href="{{ url_for('jobseeker.dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

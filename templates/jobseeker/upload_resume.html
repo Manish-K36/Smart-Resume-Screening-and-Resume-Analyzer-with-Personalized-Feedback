@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Resume - Smart Resume Screening{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="mb-4">Upload Your Resume</h1>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5>How It Works</h5>
+                    <ol>
+                        <li>Upload your resume (PDF, DOC, or DOCX format)</li>
+                        <li>Our AI will analyze your resume</li>
+                        <li>Get your skills extracted automatically</li>
+                        <li>Find jobs that match your profile</li>
+                        <li>Receive personalized feedback</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data" action="{{ url_for('jobseeker.upload_resume') }}">
+                        <div class="mb-4">
+                            <label for="resume" class="form-label">Select Resume File *</label>
+                            <input type="file" class="form-control" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                            <small class="text-muted">Supported formats: PDF, DOC, DOCX (Max size: 16MB)</small>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-upload me-2"></i>Analyze Resume
+                            </button>
+                            <a href="{{ url_for('jobseeker.dashboard') }}" class="btn btn-secondary btn-lg ms-2">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Tips -->
+            <div class="card mt-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Resume Tips</h5>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Ensure your resume is in a readable format</li>
+                        <li>Include a clear skills section</li>
+                        <li>List your work experience with quantifiable achievements</li>
+                        <li>Include relevant certifications</li>
+                        <li>Keep the resume updated</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

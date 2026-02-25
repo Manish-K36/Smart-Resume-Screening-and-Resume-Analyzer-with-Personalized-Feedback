@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Skill Gap Analysis - Smart Resume Screening{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Skill Gap Analysis</h1>
+    
+    <div class="row">
+        <div class="col-lg-12">
+            <!-- Job Info -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Job: Software Engineer</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Required Skills:</strong> Python, Java, SQL, React, Docker, Kubernetes</p>
+                </div>
+            </div>
+            
+            <!-- Summary -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card bg-success text-white">
+                        <div class="card-body text-center">
+                            <h3>80%</h3>
+                            <p>Average Match</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-info text-white">
+                        <div class="card-body text-center">
+                            <h3>10</h3>
+                            <p>Candidates Analyzed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-warning text-white">
+                        <div class="card-body text-center">
+                            <h3>3</h3>
+                            <p>Top Candidates</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Skill Gap Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Candidate Skill Gap Details</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Matched Skills</th>
+                                    <th>Missing Skills</th>
+                                    <th>Match %</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>Python, Java, SQL, React</td>
+                                    <td>Docker, Kubernetes</td>
+                                    <td><span class="badge bg-success">80%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Jane Smith</td>
+                                    <td>Python, SQL, Docker, Kubernetes</td>
+                                    <td>Java, React</td>
+                                    <td><span class="badge bg-warning">67%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-3">
+                <a href="{{ url_for('recruiter.dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

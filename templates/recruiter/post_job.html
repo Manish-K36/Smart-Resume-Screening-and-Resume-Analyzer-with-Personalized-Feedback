@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Post Job - Smart Resume Screening{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="mb-4">Post New Job</h1>
+            
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('recruiter.post_job') }}">
+                        <div class="mb-3">
+                            <label for="job_title" class="form-label">Job Title *</label>
+                            <input type="text" class="form-control" id="job_title" name="job_title" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="job_description" class="form-label">Job Description *</label>
+                            <textarea class="form-control" id="job_description" name="job_description" rows="6" required></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="required_skills" class="form-label">Required Skills (comma separated) *</label>
+                            <input type="text" class="form-control" id="required_skills" name="required_skills" placeholder="e.g., Python, Java, SQL, React" required>
+                            <small class="text-muted">Separate skills with commas</small>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="experience_required" class="form-label">Experience Required</label>
+                                <input type="text" class="form-control" id="experience_required" name="experience_required" placeholder="e.g., 2-4 years">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="job_type" class="form-label">Job Type</label>
+                                <select class="form-select" id="job_type" name="job_type">
+                                    <option value="Full-time">Full-time</option>
+                                    <option value="Part-time">Part-time</option>
+                                    <option value="Contract">Contract</option>
+                                    <option value="Internship">Internship</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="location" class="form-label">Location</label>
+                                <input type="text" class="form-control" id="location" name="location" placeholder="e.g., Remote, New York">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="salary_range" class="form-label">Salary Range</label>
+                                <input type="text" class="form-control" id="salary_range" name="salary_range" placeholder="e.g., $50,000 - $80,000">
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg">Post Job</button>
+                            <a href="{{ url_for('recruiter.dashboard') }}" class="btn btn-secondary btn-lg ms-2">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

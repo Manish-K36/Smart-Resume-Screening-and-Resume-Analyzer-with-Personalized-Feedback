@@ -1,0 +1,43 @@
+/* Custom CSS for Smart Resume Screening System */
+
+/* Additional custom styles can be added here */
+.hero-section {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-card {
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.skill-badge {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    margin: 0.25rem;
+    display: inline-block;
+}
+
+.match-score {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.progress-bar {
+    height: 25px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.navbar.scrolled {
+    background-color: #1a252f !important;
+    transition: background-color 0.3s;
+}

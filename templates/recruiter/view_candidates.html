@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}View Candidates - Smart Resume Screening{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Ranked Candidates</h1>
+    
+    <!-- Filter -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <label for="jobFilter" class="form-label">Filter by Job</label>
+                    <select class="form-select" id="jobFilter">
+                        <option value="">All Jobs</option>
+                        <option value="1">Software Engineer</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="scoreFilter" class="form-label">Minimum Score</label>
+                    <select class="form-select" id="scoreFilter">
+                        <option value="0">All Scores</option>
+                        <option value="70">70% and above</option>
+                        <option value="50">50% and above</option>
+                    </select>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button class="btn btn-primary w-100">Apply Filters</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Candidates List -->
+    <div class="card">
+        <div class="card-body">
+            <p class="text-muted text-center">No candidates yet. Upload resumes to see ranked results.</p>
+            <div class="text-center">
+                <a href="{{ url_for('recruiter.upload_resumes') }}" class="btn btn-primary">Upload Resumes</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

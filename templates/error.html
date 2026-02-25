@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Error - Smart Resume Screening{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto text-center">
+            <h1 class="display-1 text-danger">Oops!</h1>
+            <h2 class="mb-4">Something went wrong</h2>
+            <p class="lead mb-4">{{ error }}</p>
+            <a href="{{ url_for('main.home') }}" class="btn btn-primary">Go to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
